@@ -1,8 +1,8 @@
 # Publishing checklist
 
-## 0.2.0-alpha.1 — release preparation (not uploaded)
+## 0.2.0-alpha.1 — uploaded 2026-12-03
 
-This section is the current upload plan. The 0.1.0 record below remains historical evidence and must not be reused as the new file's publication status. Preparing these documents does **not** upload a file, update the remote project description, create a tag, commit, or push anything.
+CurseForge accepted the Alpha in [GitHub Actions run 47053590416](https://github.com/SSWTLZZ69/TetraApothicLink/actions/runs/47053590416) from commit `80af079`. The public file listing had not indexed it at verification time. The remote project description and GitHub Releases were not changed.
 
 ### Metadata and upload material
 
@@ -20,11 +20,11 @@ This section is the current upload plan. The 0.1.0 record below remains historic
 - Size: **431,367 bytes**.
 - SHA-256 of the 2026-12-03 local rebuild: **`ABBA7064474ACBF47A742D4A0CF257F28A9247C5515172ED181B7577CF2C2539`**.
 - Only upload the normal JAR; do not upload the `-sources.jar` as an installable mod.
-- Published file ID:
-- Published file page:
-- Status: **pending upload / publication**. Leave the file ID and URL blank until CurseForge returns them.
+- Accepted file ID: **9984106** ([CurseForge file page](https://www.curseforge.com/minecraft/mc-mods/tetra-apothic-link/files/9984106)).
+- Uploaded CI artifact and CDN copy: **431,371 bytes**, SHA-256 **`7164E27A6BFF697BF202CEC9B9F38EA528E696B9FF0B873367D85B21F5DF9955`**. Compared with the local rebuild, only the serialization of the Mixin refmap differs; the parsed refmap and all other entries are identical.
+- Status: **upload accepted and CDN hash verified; public listing pending**. File metadata reports Alpha, Minecraft 1.20.1, Forge, Client and Server; Tetrawear is optional. The Java 17 entry was submitted, but is not shown in the public API's `gameVersions` list.
 
-### Prepared publishing tools (no upload performed)
+### Publishing tools
 
 - [Release workflow](<.github/workflows/release-curseforge.yml>) defaults to `dry_run=true`, builds and tests normal/without-Tetrawear configurations, and prepares a checksum-bound artifact. The publishing job is separate and uses the `curseforge` GitHub environment.
 - [Upload planner](<scripts/curseforge_release.py>) is offline by default and does not read a token. It validates the actual JAR, version, alpha type and [dependency manifest](<docs/release/curseforge-relations.json>).
@@ -72,11 +72,12 @@ Use the project IDs above when preparing relations. Do not invent project slugs 
 - [x] Description/changelog identify handheld-only overdrive, experimental values, equipment-owned state, and reused vanilla visuals.
 - [ ] Review official dependency project names/pages and set the new file's required/optional relations correctly.
 - [ ] Review the release candidate in a backed-up pack; broader dedicated multiplayer, long combat, and third-party material-pack acceptance remains outside the completed checks.
-- [ ] Upload the normal JAR to project `1653941` with **Alpha / Minecraft 1.20.1 / Forge / Java 17** metadata.
-- [ ] Record the new CurseForge file ID and file page above after the upload succeeds.
-- [ ] Verify the public file metadata and relations after indexing; confirm Tetrawear is **optional**.
-- [ ] Apply the prepared project description/summary remotely if desired, and verify the saved text. **No remote description update has been performed by this preparation.**
-- [ ] Download the published artifact and compare its size/hash with the local candidate.
+- [x] Upload the normal JAR to project `1653941` as Alpha for Minecraft 1.20.1 / Forge, submitting Java 17 and Client/Server tags.
+- [x] Record file ID `9984106` and its page above.
+- [x] Verify the file metadata reports Tetrawear as **optional**.
+- [ ] Confirm the new Alpha appears in the public project file listing after indexing.
+- [ ] Apply the prepared project description/summary remotely if desired; no description update has been made.
+- [x] Download the artifact from ForgeCDN and match its size/hash to the CI upload receipt.
 - [ ] Create/push the suggested release tag only as a separately approved release step.
 
 See [Ascension verification notes](<docs/ascension-testing.md>) for scope and limitations. The table/media currently use vanilla visuals; unstable overlimit is handheld-only, values are experimental, and this alpha must not be represented as a stable release.
