@@ -46,7 +46,9 @@ class ReleasePreparationTest(unittest.TestCase):
         with patch.dict(release.os.environ, {}, clear=True), patch.object(release.urllib.request, 'build_opener', side_effect=AssertionError('network')):
             plan = self.plan()
         self.assertEqual('alpha', plan['metadata']['releaseType'])
-        tetrawear = next(p for p in plan['metadata']['relations']['projects'] if p['projectID'] == '670545')
+        projects = plan['metadata']['relations']['projects']
+        self.assertTrue(all(type(p['projectID']) is int for p in projects))
+        tetrawear = next(p for p in projects if p['projectID'] == 670545)
         self.assertEqual('optionalDependency', tetrawear['type'])
         self.assertEqual(['1.20.1', 'Forge', 'Java 17', 'Client', 'Server'], plan['metadata']['gameVersionNames'])
         self.assertEqual(64, len(plan['sha256']))

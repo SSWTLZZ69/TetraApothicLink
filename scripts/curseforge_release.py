@@ -85,10 +85,12 @@ def prepare(jar, version, requested_type="auto", game_names=None):
     tetrawear = [p for p in projects if str(p["projectID"]) == "670545"]
     if len(tetrawear) != 1 or tetrawear[0]["type"] != "optionalDependency":
         raise ValueError("CurseForge Tetrawear relation must be optional")
+    # The live upload endpoint validates relation projectID as a JSON integer.
+    upload_relations = {"projects": [{**p, "projectID": int(p["projectID"])} for p in projects]}
     payload = {"changelog": text, "changelogType": "markdown",
                "displayName": f"Tetra Apothic Link {version}",
                "gameVersionNames": game_names or list(DEFAULT_GAME_VERSIONS),
-               "releaseType": kind, "relations": relations}
+               "releaseType": kind, "relations": upload_relations}
     return {"projectID": PROJECT, "artifact": str(jar.resolve()), "size": jar.stat().st_size,
             "sha256": digest, "metadata": payload}
 
