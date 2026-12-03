@@ -150,8 +150,24 @@ def execute(plan, expected_sha256):
     request = urllib.request.Request(BASE + f"/api/projects/{PROJECT}/upload-file", data=body,
         headers={"X-Api-Token": token, "Content-Type": f"multipart/form-data; boundary={boundary}"}, method="POST")
     # Upload is non-idempotent: deliberately do not retry POST on timeouts/failures.
-    with opener.open(request, timeout=180) as response:
-        result = json.loads(response.read())
+    try:
+        with opener.open(request, timeout=180) as response:
+            result = json.loads(response.read())
+    except urllib.error.HTTPError as exc:
+        # Surface only validation messages, never headers or a raw response body.
+        detail = None
+        if exc.code in (400, 409, 422):
+            try:
+                error = json.loads(exc.read(8192))
+                if isinstance(error, dict):
+                    detail = error.get("errorMessage") or error.get("message") or error.get("errors")
+            except (ValueError, OSError):
+                pass
+        exc.close()
+        if detail:
+            safe = json.dumps(detail, ensure_ascii=True).replace(token, "[redacted]")[:1200]
+            raise ValueError(f"CurseForge upload rejected ({exc.code}): {safe}") from None
+        raise ValueError(f"CurseForge upload returned HTTP {exc.code}; check the author dashboard before retrying") from None
     if not result.get("id"):
         raise ValueError("Upload response did not contain a file ID; check the author dashboard before retrying")
     receipt = {"projectID": PROJECT, "fileID": result["id"], "sha256": plan["sha256"],
