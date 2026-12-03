@@ -88,12 +88,15 @@ class ReleasePreparationTest(unittest.TestCase):
             def __enter__(self): return self
             def __exit__(self, *args): pass
             def read(self):
-                return json.dumps([{'id': 1, 'gameVersionTypeID': 999, 'name': '1.20.1'},
-                                   {'id': 2, 'gameVersionTypeID': 998, 'name': 'Forge'},
-                                   {'id': 3, 'gameVersionTypeID': 997, 'name': 'Java17'}]).encode()
+                return json.dumps([{'id': 99, 'gameVersionTypeID': 615, 'name': '1.20.1'},
+                                   {'id': 1, 'gameVersionTypeID': 75125, 'name': '1.20.1'},
+                                   {'id': 2, 'gameVersionTypeID': 68441, 'name': 'Forge'},
+                                   {'id': 3, 'gameVersionTypeID': 2, 'name': 'Java17'},
+                                   {'id': 4, 'gameVersionTypeID': 75208, 'name': 'Client'},
+                                   {'id': 5, 'gameVersionTypeID': 75208, 'name': 'Server'}]).encode()
         class Opener:
             def open(self, *args, **kwargs): return Response()
-        self.assertEqual([1, 2, 3], release.resolve_versions(['1.20.1', 'Forge', 'Java 17'], 'FAKE', Opener()))
+        self.assertEqual([1, 2, 3, 4, 5], release.resolve_versions(release.DEFAULT_GAME_VERSIONS, 'FAKE', Opener()))
         with self.assertRaises(ValueError): release.resolve_versions(['Unknown'], 'FAKE', Opener())
 
     def test_all_authenticated_redirects_are_rejected(self):
@@ -110,7 +113,7 @@ class ReleasePreparationTest(unittest.TestCase):
         class Response:
             def __enter__(self): return self
             def __exit__(self, *args): pass
-            def read(self): return b'[{"id":1,"name":"Forge"},{"id":2,"name":"Forge"}]'
+            def read(self): return b'[{"id":1,"name":"Forge","gameVersionTypeID":68441},{"id":2,"name":"Forge","gameVersionTypeID":68441}]'
         class Opener:
             def open(self, *args, **kwargs): return Response()
         with self.assertRaises(ValueError): release.resolve_versions(['Forge'], 'FAKE', Opener())

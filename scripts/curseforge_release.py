@@ -108,11 +108,18 @@ def resolve_versions(names, token, opener):
         raise ValueError("Unexpected legacy game-version response")
     def normalized(value):
         return re.sub(r"[\s_-]", "", value).lower()
+    # CurseForge can expose the same name in multiple groups. These are group
+    # selectors only; the payload must still use entry IDs from the legacy API.
+    groups = {"1.20.1": 75125, "forge": 68441, "java17": 2, "client": 75208, "server": 75208}
     resolved = []
     for name in names:
-        matches = {int(v["id"]) for v in versions if normalized(str(v.get("name", ""))) == normalized(name)}
+        key = normalized(name)
+        entries = [v for v in versions if normalized(str(v.get("name", ""))) == key]
+        group = groups.get(key)
+        matches = {int(v["id"]) for v in entries if group is None or str(v.get("gameVersionTypeID")) == str(group)}
         if len(matches) != 1:
-            raise ValueError(f"Legacy game version {name!r} is missing/ambiguous; refusing upload")
+            candidates = [(v.get("id"), v.get("gameVersionTypeID")) for v in entries]
+            raise ValueError(f"Legacy game version {name!r} is missing/ambiguous in group {group}: {candidates}; refusing upload")
         resolved.append(matches.pop())
     return resolved
 
