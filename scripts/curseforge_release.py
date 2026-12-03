@@ -19,6 +19,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://minecraft.curseforge.com"
 PROJECT = "1653941"
+DEFAULT_GAME_VERSIONS = ("1.20.1", "Forge", "Java 17", "Client", "Server")
 RELATIONS = ROOT / "docs/release/curseforge-relations.json"
 # IDs from the project's recorded dependencies; slug/ID pairs cross-checked
 # against CFWidget's public mirror. Official pages require separate dashboard review.
@@ -86,7 +87,7 @@ def prepare(jar, version, requested_type="auto", game_names=None):
         raise ValueError("CurseForge Tetrawear relation must be optional")
     payload = {"changelog": text, "changelogType": "markdown",
                "displayName": f"Tetra Apothic Link {version}",
-               "gameVersionNames": game_names or ["1.20.1", "Forge", "Java 17"],
+               "gameVersionNames": game_names or list(DEFAULT_GAME_VERSIONS),
                "releaseType": kind, "relations": relations}
     return {"projectID": PROJECT, "artifact": str(jar.resolve()), "size": jar.stat().st_size,
             "sha256": digest, "metadata": payload}
@@ -161,7 +162,7 @@ def main(argv=None):
     parser.add_argument("--version", required=True)
     parser.add_argument("--jar", required=True)
     parser.add_argument("--release-type", default="auto", choices=("auto", "alpha", "beta", "release"))
-    parser.add_argument("--game-versions", default="1.20.1,Forge,Java 17", help="Legacy version names, not IDs")
+    parser.add_argument("--game-versions", default=",".join(DEFAULT_GAME_VERSIONS), help="Legacy version names, not IDs")
     parser.add_argument("--output", default="build/release/curseforge-plan.json")
     parser.add_argument("--execute", action="store_true", help="Actually upload; default is an offline plan")
     parser.add_argument("--expected-sha256")

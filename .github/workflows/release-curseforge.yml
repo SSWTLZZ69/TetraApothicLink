@@ -10,7 +10,7 @@ on:
       game_versions:
         description: 'Legacy CurseForge game-version names (not Core API IDs)'
         required: true
-        default: '1.20.1,Forge,Java 17'
+        default: '1.20.1,Forge,Java 17,Client,Server'
       release_type:
         description: 'auto derives alpha/beta/release from version'
         required: true

@@ -2,6 +2,8 @@
 
 Version: 0.2.0-alpha.1 (Minecraft 1.20.1, Forge 47.4.16, Tetra 6.17.0, Apotheosis 7.4.8).
 
+2026-12-03 compatibility check: Tetra 6.17.0 is still the latest listed Minecraft 1.20.1 Forge release on [Modrinth](https://modrinth.com/mod/tetra/version/voxpV4mH) and [CurseForge](https://www.curseforge.com/minecraft/mc-mods/tetra/files/8570756). The two distributions have identical classes, data and dependency declarations; only the manifest build timestamp differs. Tetra requires Mutil 6.3.0 or later; regression tests use 6.3.0. The existing Tetra version pin and compatibility range are unchanged.
+
 ## Completed
 
 - `gradlew clean test build`: successful.
@@ -9,7 +11,7 @@ Version: 0.2.0-alpha.1 (Minecraft 1.20.1, Forge 47.4.16, Tetra 6.17.0, Apotheosi
 - Current unit suite: 74 tests, 70 executed successfully and 4 explicitly disabled because actual Tetra AttributeHelper requires a bootstrapped Forge registry. They are not counted as passing tests.
 - Disposable integrated worlds were created outside the project's existing saves; no dedicated-server EULA was changed.
 - Both with and without Tetrawear: native UI opens, real third option works, exactly three media are spent, XP fields equal a reference player charged by the native Apotheosis/Placebo method, invalid/replayed buttons cannot spend, no-op tiers are rejected, module/root data survive serialization (apart from Minecraft adding default Damage:0), native whole-item instability resolves after save/load.
-- Latest without-Tetrawear smoke: 28 runtime assertions including source-material replay, fixed contributions, negative coefficients, material improvements, overwrite lineage, independent evaluation, integrity bridge, stable/unstable conversion and original Cleanse behavior.
+- Re-run on 2026-12-03: 30 runtime assertions with Tetrawear, 28 without, and the Ascension Table menu check passed in both runs. The assertions include source-material replay, fixed contributions, negative coefficients, material improvements, overwrite lineage, independent evaluation, integrity bridge, stable/unstable conversion and original Cleanse behavior.
 - Optional Tetrawear armor bridge was loaded and checked in the with-Tetrawear world. Unstable overdrive is deliberately handheld-only because the selected native effects have no armor-use execution path.
 - Actual screen captured in `run/screenshots/ascension-smoke.png`: Apotheosis layout, three options, Eterna/Quanta/Arcana only.
 

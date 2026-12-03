@@ -18,7 +18,7 @@ This section is the current upload plan. The 0.1.0 record below remains historic
 - Logo: [project icon](<docs/assets/tetra-apothic-link-icon.png>).
 - Installable artifact: [tetra_apothic_link-0.2.0-alpha.1.jar](<build/libs/tetra_apothic_link-0.2.0-alpha.1.jar>).
 - Size: **431,367 bytes**.
-- SHA-256: **`C615F0866419B6B699EC8D6ED9150C285CCFCD8300A9C97592B007D638B4E5F8`**.
+- SHA-256 of the 2026-12-03 local rebuild: **`ABBA7064474ACBF47A742D4A0CF257F28A9247C5515172ED181B7577CF2C2539`**.
 - Only upload the normal JAR; do not upload the `-sources.jar` as an installable mod.
 - Published file ID:
 - Published file page:
@@ -28,7 +28,7 @@ This section is the current upload plan. The 0.1.0 record below remains historic
 
 - [Release workflow](<.github/workflows/release-curseforge.yml>) defaults to `dry_run=true`, builds and tests normal/without-Tetrawear configurations, and prepares a checksum-bound artifact. The publishing job is separate and uses the `curseforge` GitHub environment.
 - [Upload planner](<scripts/curseforge_release.py>) is offline by default and does not read a token. It validates the actual JAR, version, alpha type and [dependency manifest](<docs/release/curseforge-relations.json>).
-- Before a real upload, the script resolves names `1.20.1`, `Forge`, `Java 17` using the documented legacy `GET /api/game/versions` and uses entry `id` values, not Core API or `gameVersionTypeID` values. Missing/ambiguous entries or HTTP redirects abort rather than silently uploading incomplete metadata.
+- Before a real upload, the script resolves names `1.20.1`, `Forge`, `Java 17`, `Client`, `Server` using the documented legacy `GET /api/game/versions` and uses entry `id` values, not Core API or `gameVersionTypeID` values. Missing/ambiguous entries or HTTP redirects abort rather than silently uploading incomplete metadata.
 - Dependency slug/ID pairs were cross-checked through the third-party CFWidget mirror (for example [Apothic Attributes](https://api.cfwidget.com/898963)); official project pages returned HTTP 403 during preparation. This is not author-dashboard confirmation.
 - The repository's GitHub secret **name** `CURSEFORGE_TOKEN` exists. Its value was not read. No local publishing token was found.
 - Actual upload requires explicit `--execute` plus the prepared SHA-256. A successful response writes an upload receipt. Upload is non-idempotent: after a timeout, uncertain response or later GitHub-release failure, check the author dashboard before rerunning. The concurrency lock does not deduplicate releases.
@@ -66,8 +66,8 @@ Use the project IDs above when preparing relations. Do not invent project slugs 
 - [x] Clean build and normal dependency test run completed successfully; the no-Tetrawear test run also completed successfully.
 - [x] Final test report: **74 total, 70 passed, 4 explicitly skipped, 0 failures, 0 errors**. The four source-material evaluation tests require a bootstrapped Forge environment; do not label them as passed JUnit tests.
 - [x] No-Tetrawear integrated-world verification completed **28 runtime assertions**, including material replay, whole-item integrity, instability/stabilization, and native Cleanse behavior.
-- [x] Actual menu checks covered native experience charging, 1/2/3-medium costs, invalid/replayed clicks, state isolation, and serialization.
-- [x] Independently launched the **unchanged reobfuscated artifact** on production Forge **47.4.16**, with only five original prerequisite JARs (Tetra 6.17.0, Mutil 6.3.0, Apotheosis 7.4.8, Placebo 8.6.3, Apothic Attributes 1.3.7) plus this addon: **no Tetrawear, Create, or CEI; successfully entered a new world**.
+- [x] Actual menu checks covered native experience charging, third-option media cost, invalid/replayed clicks, state isolation, and serialization.
+- [x] Independently launched a **reobfuscated artifact whose ZIP entries match the local rebuild** on production Forge **47.4.16**, with only five original prerequisite JARs (Tetra 6.17.0, Mutil 6.3.0, Apotheosis 7.4.8, Placebo 8.6.3, Apothic Attributes 1.3.7) plus this addon: **no Tetrawear, Create, or CEI; successfully entered a new world**.
 - [x] Tetrawear remains optional in the packaged mod metadata; the new feature does not require installing it.
 - [x] Description/changelog identify handheld-only overdrive, experimental values, equipment-owned state, and reused vanilla visuals.
 - [ ] Review official dependency project names/pages and set the new file's required/optional relations correctly.

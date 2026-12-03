@@ -48,7 +48,7 @@ class ReleasePreparationTest(unittest.TestCase):
         self.assertEqual('alpha', plan['metadata']['releaseType'])
         tetrawear = next(p for p in plan['metadata']['relations']['projects'] if p['projectID'] == '670545')
         self.assertEqual('optionalDependency', tetrawear['type'])
-        self.assertEqual(['1.20.1', 'Forge', 'Java 17'], plan['metadata']['gameVersionNames'])
+        self.assertEqual(['1.20.1', 'Forge', 'Java 17', 'Client', 'Server'], plan['metadata']['gameVersionNames'])
         self.assertEqual(64, len(plan['sha256']))
 
     def test_reject_prerelease_as_stable(self):

@@ -1,6 +1,6 @@
 # Tetra Apothic Link 0.2.0-alpha.1
 
-Experimental alpha for Minecraft 1.20.1 / Forge / Java 17. Prepared for upload; this document does not indicate that a CurseForge file has been uploaded or published.
+Experimental alpha for Minecraft 1.20.1 / Forge / Java 17. Tested with **Tetra 6.17.0** (CurseForge file `8570756`) and **Mutil 6.3.0**. Forge 47.4.16 or newer in the 47.x line is required.
 
 ## English
 
